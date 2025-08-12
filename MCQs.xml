@@ -2821,7 +2821,7 @@
     <option letter="C">An incident record</option>
     <option letter="D">A change record</option>
     <option letter="E">A problem record</option>
-    <answer>A</answer>
+    <answer>A,B</answer>
   </question>
 
   <question id="294">
