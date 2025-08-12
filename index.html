@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ServiceNow CSA Certification Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-pattern"></div>
+    <div class="quiz-container">
+        <header class="quiz-header">
+            <div class="header-content">
+                <div class="brand-section">
+                    <div class="servicenow-logo">
+                        <i class="fas fa-cloud"></i>
+                        <span class="brand-text">ServiceNow</span>
+                    </div>
+                    <h1>CSA Certification Quiz</h1>
+                    <p class="quiz-subtitle">Master the ServiceNow Platform Fundamentals</p>
+                </div>
+                <div class="quiz-stats">
+                    <div class="stat-item">
+                        <i class="fas fa-question-circle"></i>
+                        <span class="stat-label">Total Questions</span>
+                        <span class="stat-value" id="totalQuestionsDisplay">448</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="timerDisplay">00:00</span>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-container">
+                <div class="progress-header">
+                    <span class="progress-text" id="progressText">Quiz Not Started</span>
+                    <span class="progress-percentage" id="progressPercentage">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+        </header>
+
+        <main class="quiz-main">
+            <!-- Welcome Screen -->
+            <div class="welcome-screen" id="welcomeScreen">
+                <div class="welcome-hero">
+                    <div class="welcome-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h2>Ready to Test Your ServiceNow Knowledge?</h2>
+                    <p class="welcome-description">Challenge yourself with 448 comprehensive questions covering all aspects of the ServiceNow platform.</p>
+                </div>
+                
+                <div class="quiz-features">
+                    <div class="feature-grid">
+                        <div class="feature-card">
+                            <i class="fas fa-brain"></i>
+                            <h3>Comprehensive Coverage</h3>
+                            <p>Questions covering platform fundamentals, ITSM, security, workflows, and more</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-chart-line"></i>
+                            <h3>Track Progress</h3>
+                            <p>Monitor your performance with detailed analytics and progress tracking</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-certificate"></i>
+                            <h3>CSA Preparation</h3>
+                            <p>Designed specifically for ServiceNow CSA certification preparation</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Mobile Friendly</h3>
+                            <p>Practice anywhere with our responsive design that works on all devices</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quiz-instructions">
+                    <h3><i class="fas fa-info-circle"></i> Instructions</h3>
+                    <div class="instruction-list">
+                        <div class="instruction-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Some questions may have multiple correct answers</span>
+                        </div>
+                        <div class="instruction-item">
+                            <i class="fas fa-eye"></i>
+                            <span>Read each question carefully before answering</span>
+                        </div>
+                        <div class="instruction-item">
+                            <i class="fas fa-arrows-alt-h"></i>
+                            <span>Navigate freely between questions using Previous/Next buttons</span>
+                        </div>
+                        <div class="instruction-item">
+                            <i class="fas fa-save"></i>
+                            <span>Your answers are automatically saved as you progress</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="start-quiz-section">
+                    <button class="btn btn-start" onclick="startQuiz()">
+                        <i class="fas fa-play"></i>
+                        Start Your Journey
+                    </button>
+                    <p class="start-note">Good luck on your ServiceNow CSA preparation!</p>
+                </div>
+            </div>
+
+            <!-- Quiz Screen -->
+            <div class="quiz-screen" id="quizScreen" style="display: none;">
+                <div class="quiz-navigation">
+                    <div class="question-info">
+                        <span class="question-number" id="questionNumber">Question 1</span>
+                        <span class="question-category" id="questionCategory">ServiceNow Platform</span>
+                    </div>
+                    <div class="quiz-actions">
+                        <button class="btn btn-outline" onclick="markForReview()" id="markBtn">
+                            <i class="fas fa-bookmark"></i>
+                            Mark for Review
+                        </button>
+                        <button class="btn btn-outline" onclick="showQuestionOverview()" id="overviewBtn">
+                            <i class="fas fa-th-list"></i>
+                            Overview
+                        </button>
+                    </div>
+                </div>
+
+                <div class="question-container">
+                    <div class="question-header">
+                        <h2 class="question-text" id="questionText"></h2>
+                        <div class="question-meta">
+                            <span class="difficulty-badge" id="difficultyBadge">Medium</span>
+                            <span class="question-type" id="questionType">Single Choice</span>
+                        </div>
+                    </div>
+                    <div class="options-container" id="optionsContainer"></div>
+                </div>
+
+                <div class="quiz-controls">
+                    <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>
+                        <i class="fas fa-chevron-left"></i>
+                        Previous
+                    </button>
+                    <div class="control-center">
+                        <span class="question-counter" id="questionCounter">1 of 448</span>
+                    </div>
+                    <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">
+                        Next
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                    <button class="btn btn-success" id="submitBtn" onclick="submitQuiz()" style="display: none;">
+                        <i class="fas fa-check"></i>
+                        Submit Quiz
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Screen -->
+            <div class="results-screen" id="resultsScreen" style="display: none;">
+                <div class="results-hero">
+                    <div class="completion-badge">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h2>Quiz Completed!</h2>
+                    <p class="results-message" id="resultsMessage">Congratulations on completing the ServiceNow CSA quiz!</p>
+                </div>
+
+                <div class="score-dashboard">
+                    <div class="score-container">
+                        <div class="score-circle">
+                            <div class="score-inner">
+                                <span class="score-percentage" id="scorePercentage">0%</span>
+                                <span class="score-text">Overall Score</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="score-metrics">
+                        <div class="metric-card correct">
+                            <div class="metric-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-value" id="correctCount">0</span>
+                                <span class="metric-label">Correct</span>
+                            </div>
+                        </div>
+                        <div class="metric-card incorrect">
+                            <div class="metric-icon">
+                                <i class="fas fa-times-circle"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-value" id="incorrectCount">0</span>
+                                <span class="metric-label">Incorrect</span>
+                            </div>
+                        </div>
+                        <div class="metric-card unanswered">
+                            <div class="metric-icon">
+                                <i class="fas fa-question-circle"></i>
+                            </div>
+                            <div class="metric-content">
+                                <span class="metric-value" id="unansweredCount">0</span>
+                                <span class="metric-label">Skipped</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="performance-summary">
+                    <h3>Performance Summary</h3>
+                    <div class="summary-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Questions Answered:</span>
+                            <span class="stat-value" id="answeredCount">0 of 448</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Time Taken:</span>
+                            <span class="stat-value" id="timeTaken">00:00</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Average per Question:</span>
+                            <span class="stat-value" id="avgTime">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button class="btn btn-primary" onclick="reviewAnswers()">
+                        <i class="fas fa-search"></i>
+                        Review Answers
+                    </button>
+                    <button class="btn btn-secondary" onclick="restartQuiz()">
+                        <i class="fas fa-redo"></i>
+                        Retake Quiz
+                    </button>
+                    <button class="btn btn-outline" onclick="exportResults()">
+                        <i class="fas fa-download"></i>
+                        Export Results
+                    </button>
+                </div>
+            </div>
+
+            <!-- Review Screen -->
+            <div class="review-screen" id="reviewScreen" style="display: none;">
+                <div class="review-header">
+                    <h2><i class="fas fa-clipboard-list"></i> Answer Review</h2>
+                    <div class="review-filters">
+                        <button class="filter-btn active" onclick="filterReview('all')" data-filter="all">
+                            All Questions
+                        </button>
+                        <button class="filter-btn" onclick="filterReview('correct')" data-filter="correct">
+                            <i class="fas fa-check"></i> Correct
+                        </button>
+                        <button class="filter-btn" onclick="filterReview('incorrect')" data-filter="incorrect">
+                            <i class="fas fa-times"></i> Incorrect
+                        </button>
+                        <button class="filter-btn" onclick="filterReview('unanswered')" data-filter="unanswered">
+                            <i class="fas fa-question"></i> Skipped
+                        </button>
+                    </div>
+                </div>
+                <div class="review-container" id="reviewContainer"></div>
+                <div class="review-controls">
+                    <button class="btn btn-secondary" onclick="backToResults()">
+                        <i class="fas fa-arrow-left"></i>
+                        Back to Results
+                    </button>
+                    <button class="btn btn-primary" onclick="restartQuiz()">
+                        <i class="fas fa-play"></i>
+                        Take Quiz Again
+                    </button>
+                </div>
+            </div>
+
+            <!-- Question Overview Modal -->
+            <div class="modal-overlay" id="overviewModal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3><i class="fas fa-th-list"></i> Question Overview</h3>
+                        <button class="modal-close" onclick="closeQuestionOverview()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="overview-grid" id="overviewGrid"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" onclick="closeQuestionOverview()">Close</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="quiz-footer">
+            <div class="footer-content">
+                <p>&copy; 2024 ServiceNow CSA Quiz. Built for certification preparation.</p>
+                <div class="footer-links">
+                    <a href="#" onclick="showHelp()"><i class="fas fa-question-circle"></i> Help</a>
+                    <a href="#" onclick="showAbout()"><i class="fas fa-info-circle"></i> About</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="quiz-data.js"></script>
+    <script src="quiz-app.js"></script>
+</body>
+</html>
